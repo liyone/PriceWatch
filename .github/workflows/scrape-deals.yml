@@ -87,7 +87,7 @@ jobs:
 
     # 🎭 Cache Playwright browsers
     - name: 🎭 Cache Playwright browsers
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       id: playwright-cache
       with:
         path: |
@@ -110,10 +110,8 @@ jobs:
     - name: 🎭 Install system dependencies for cached browsers
       if: steps.playwright-cache.outputs.cache-hit == 'true'
       run: |
-        # Only install essential deps, skip the slow ones
-        sudo apt-get update -qq
-        sudo apt-get install -y --no-install-recommends libnss3 libatk-bridge2.0-0 libdrm2 libgtk-3-0 libgbm1
-        echo "✅ Essential system dependencies installed quickly"
+        npx playwright install-deps chromium
+        echo "✅ System dependencies installed"
 
     # 🧪 Run tests first to ensure everything works
     - name: 🧪 Run tests
